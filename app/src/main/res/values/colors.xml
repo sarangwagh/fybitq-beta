@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_bg_primary">#FFFFFF</color>
+    <color name="color_bg_secondary">#FAF8F9</color>
+    <color name="color_surface">#F6F1F4</color>
+    <color name="color_surface_border">#E8DCE3</color>
+    <color name="color_primary_rose">#FE78A5</color>
+    <color name="color_primary_rose_light">#FDE4ED</color>
+    <color name="color_accent_plum">#8A3A60</color>
+    <color name="color_accent_plum_light">#F2E4EB</color>
+    <color name="color_grid_missed">#E5CED9</color>
+    <color name="color_text_primary">#1E181B</color>
+    <color name="color_text_secondary">#6E6268</color>
+    <color name="color_text_on_rose">#FFFFFF</color>
+    <color name="color_error">#B3264E</color>
+</resources>

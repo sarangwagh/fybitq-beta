@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FybitQ Beta</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_habits">Habits</string>
+    <string name="nav_tasks">Tasker</string>
+    <string name="widget_habits_label">FybitQ Habits</string>
+    <string name="widget_tasks_label">FybitQ Tasks</string>
+    <string name="overall_streak_label">Overall Streak</string>
+    <string name="habit_streaks_header">Habit Streaks</string>
+    <string name="pending_tasks_header">Pending Tasks</string>
+    <string name="add_habit">Add Habit</string>
+    <string name="new_habit">New Habit</string>
+    <string name="habit_name_hint">Habit name</string>
+    <string name="add_task">Add Task</string>
+    <string name="new_task">New Task</string>
+    <string name="task_title_hint">Task title</string>
+    <string name="delete_habit">Delete habit</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="done">Done</string>
+    <string name="missed">Missed</string>
+    <string name="today">Today</string>
+    <string name="pending">Pending</string>
+    <string name="completed">Completed</string>
+    <string name="mark_done">Mark Done</string>
+    <string name="no_habits_yet">No habits yet</string>
+    <string name="no_pending_tasks">No pending tasks</string>
+    <string name="error_empty_habit_name">Please enter a habit name</string>
+    <string name="error_empty_task_title">Please enter a task title</string>
+</resources>
