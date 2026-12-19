@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_dashboard_task"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_bento_task_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <FrameLayout
+        android:id="@+id/fl_dashboard_task_circle"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_bento_circle_surface_container">
+
+        <ImageView
+            android:id="@+id/iv_dashboard_task_circle"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/mark_done"
+            android:src="@drawable/ic_bento_task_circle" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tv_task_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/commissioner_semibold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/sanctuary_on_surface"
+        android:textSize="16sp"
+        app:lineHeight="22sp" />
+
+    <TextView
+        android:id="@+id/tv_dashboard_task_todo_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bento_todo_pill"
+        android:fontFamily="@font/commissioner_medium"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:text="@string/dashboard_todo_pill"
+        android:textColor="@color/sanctuary_on_surface_variant"
+        android:textSize="12sp"
+        app:lineHeight="14sp" />
+
+</LinearLayout>

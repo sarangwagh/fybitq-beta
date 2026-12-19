@@ -36,6 +36,7 @@
     </LinearLayout>
 
     <View
+        android:id="@+id/divider_top_header"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/color_surface_border" />
@@ -47,6 +48,7 @@
         android:layout_weight="1" />
 
     <View
+        android:id="@+id/divider_bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/color_surface_border" />

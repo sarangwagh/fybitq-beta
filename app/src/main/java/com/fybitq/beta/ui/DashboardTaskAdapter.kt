@@ -3,7 +3,6 @@ package com.fybitq.beta.ui
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.fybitq.beta.R
@@ -23,7 +22,7 @@ class DashboardTaskAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_task, parent, false)
+            .inflate(R.layout.item_dashboard_task, parent, false)
         return ViewHolder(view, onTaskChecked)
     }
 
@@ -37,17 +36,13 @@ class DashboardTaskAdapter(
         itemView: View,
         private val onTaskChecked: (TaskItem) -> Unit
     ) : RecyclerView.ViewHolder(itemView) {
-        private val cbDone: CheckBox = itemView.findViewById(R.id.cb_task_done)
         private val tvTitle: TextView = itemView.findViewById(R.id.tv_task_title)
 
         fun bind(item: TaskItem) {
             tvTitle.text = item.title
-            cbDone.setOnCheckedChangeListener(null)
-            cbDone.isChecked = item.isCompleted
-            cbDone.setOnCheckedChangeListener { _, isChecked ->
-                if (isChecked) {
-                    onTaskChecked(item)
-                }
+            itemView.contentDescription = "Complete ${item.title}"
+            itemView.setOnClickListener {
+                onTaskChecked(item)
             }
         }
     }

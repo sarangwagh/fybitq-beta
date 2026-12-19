@@ -1,109 +1,683 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dashboard_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_bg_secondary"
-    android:fillViewport="true">
+    android:background="@color/sanctuary_surface">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/dashboard_scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
         <LinearLayout
-            android:id="@+id/card_overall_streak"
+            android:id="@+id/ll_dashboard_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_flat"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="16dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="112dp">
+
+            <!-- Editorial Masthead -->
+            <LinearLayout
+                android:id="@+id/ll_dashboard_masthead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:id="@+id/tv_dashboard_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/commissioner_medium"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.1"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sanctuary_on_surface_variant"
+                        android:textSize="12sp"
+                        app:lineHeight="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_dashboard_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/crimson_pro_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.01"
+                        android:text="@string/dashboard_title"
+                        android:textColor="@color/sanctuary_on_surface"
+                        android:textSize="24sp"
+                        app:lineHeight="30sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/pill_dashboard_brand"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_bento_brand_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="4dp">
+
+                    <FrameLayout
+                        android:id="@+id/fl_brand_logo_circle"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_bento_circle_surface_container">
+
+                        <ImageView
+                            android:id="@+id/iv_dashboard_brand_logo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="centerCrop"
+                            android:scaleX="1.4"
+                            android:scaleY="1.4"
+                            android:src="@drawable/ic_fybitq_beta_logo" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:fontFamily="@font/commissioner_semibold"
+                        android:includeFontPadding="false"
+                        android:text="@string/dashboard_brand_short"
+                        android:textColor="@color/sanctuary_on_surface"
+                        android:textSize="12sp"
+                        app:lineHeight="16sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_bento_beta_badge"
+                        android:fontFamily="@font/commissioner_medium"
+                        android:includeFontPadding="false"
+                        android:paddingStart="4dp"
+                        android:paddingTop="1dp"
+                        android:paddingEnd="4dp"
+                        android:paddingBottom="1dp"
+                        android:text="@string/dashboard_beta_badge"
+                        android:textColor="@color/sanctuary_on_secondary_container"
+                        android:textSize="12sp"
+                        app:lineHeight="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Asymmetric 2-Column Bento Hero (7 cols / 5 cols) -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ll_bento_hero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <!-- Left Tall Streak Card (7 cols) -->
+                <LinearLayout
+                    android:id="@+id/card_overall_streak"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_bento_hero_primary"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    app:layout_constraintBottom_toBottomOf="@id/ll_hero_right_tiles"
+                    app:layout_constraintEnd_toStartOf="@id/ll_hero_right_tiles"
+                    app:layout_constraintHorizontal_weight="204"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/ll_hero_right_tiles">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_bento_streak_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_bento_badge_primary_container"
+                            android:fontFamily="@font/commissioner_medium"
+                            android:includeFontPadding="false"
+                            android:paddingStart="8dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="4dp"
+                            android:text="@string/dashboard_streak_active"
+                            android:textColor="@color/sanctuary_on_primary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="14sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <FrameLayout
+                            android:layout_width="28dp"
+                            android:layout_height="28dp">
+
+                            <View
+                                android:id="@+id/view_bento_pulse_ring"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:alpha="0"
+                                android:background="@drawable/bg_bento_pulse_ring" />
+
+                            <ImageView
+                                android:id="@+id/iv_bento_flame"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_bento_flame" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:minHeight="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_overall_streak_count"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/crimson_pro_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.012"
+                            android:text="0"
+                            android:textColor="@color/sanctuary_on_primary"
+                            android:textSize="44sp"
+                            app:lineHeight="48sp" />
+
+                        <TextView
+                            android:id="@+id/tv_overall_streak_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/commissioner_semibold"
+                            android:includeFontPadding="false"
+                            android:maxLines="2"
+                            android:text="@string/dashboard_streak_unit"
+                            android:textColor="@color/sanctuary_on_primary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="16sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:minHeight="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="4dp">
+
+                        <TextView
+                            android:id="@+id/btn_bento_lock_all"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_bento_btn_white"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/commissioner_medium"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:paddingStart="8dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="5dp"
+                            android:text="@string/dashboard_lock_all"
+                            android:textColor="@color/sanctuary_on_surface"
+                            android:textSize="12sp"
+                            app:lineHeight="14sp" />
+
+                        <TextView
+                            android:id="@+id/btn_bento_break"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:background="@drawable/bg_bento_btn_primary_container"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/commissioner_medium"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:paddingStart="8dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="5dp"
+                            android:text="@string/dashboard_break"
+                            android:textColor="@color/sanctuary_on_primary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Right Stacked Bento Tiles (5 cols) -->
+                <LinearLayout
+                    android:id="@+id/ll_hero_right_tiles"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_weight="142"
+                    app:layout_constraintStart_toEndOf="@id/card_overall_streak"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <!-- Top Tile: Today's Habits -->
+                    <LinearLayout
+                        android:id="@+id/tile_bento_habits"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_bento_tile_tertiary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:minHeight="90dp"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/commissioner_medium"
+                                android:includeFontPadding="false"
+                                android:text="@string/dashboard_habits_kicker"
+                                android:textColor="@color/sanctuary_on_tertiary_container"
+                                android:textSize="12sp"
+                                app:lineHeight="14sp" />
+
+                            <FrameLayout
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_bento_circle_translucent">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_bento_check" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_bento_habits_ratio"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/crimson_pro_bold"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="-0.01"
+                                android:text="0/0"
+                                android:textColor="@color/sanctuary_on_tertiary_container"
+                                android:textSize="24sp"
+                                app:lineHeight="30sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:fontFamily="@font/commissioner_medium"
+                                android:includeFontPadding="false"
+                                android:text="@string/dashboard_habits_done_suffix"
+                                android:textColor="@color/sanctuary_on_tertiary_container"
+                                android:textSize="12sp"
+                                app:lineHeight="14sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/ll_bento_habits_segments"
+                            android:layout_width="match_parent"
+                            android:layout_height="6dp"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal" />
+                    </LinearLayout>
+
+                    <!-- Bottom Tile: Pending Tasks -->
+                    <LinearLayout
+                        android:id="@+id/tile_bento_tasks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_bento_tile_surface_low"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:minHeight="90dp"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/commissioner_medium"
+                                android:includeFontPadding="false"
+                                android:text="@string/dashboard_tasks_kicker"
+                                android:textColor="@color/sanctuary_on_surface_variant"
+                                android:textSize="12sp"
+                                app:lineHeight="14sp" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_bento_arrow_up_right" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_bento_tasks_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/crimson_pro_bold"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="-0.01"
+                                android:text="0"
+                                android:textColor="@color/sanctuary_on_surface"
+                                android:textSize="24sp"
+                                app:lineHeight="30sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:fontFamily="@font/commissioner_medium"
+                                android:includeFontPadding="false"
+                                android:text="@string/dashboard_tasks_open_suffix"
+                                android:textColor="@color/sanctuary_on_surface_variant"
+                                android:textSize="12sp"
+                                app:lineHeight="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- 2x2 Habit Bento Grid Header (Direct child for structural ordering test) -->
+            <TextView
+                android:id="@+id/tv_habit_streaks_header"
+                android:layout_width="match_parent"
+                android:layout_height="26dp"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/crimson_pro_semibold"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:paddingEnd="96dp"
+                android:text="@string/dashboard_todays_habits"
+                android:textColor="@color/sanctuary_on_surface"
+                android:textSize="20sp"
+                app:lineHeight="26sp" />
 
             <TextView
-                android:id="@+id/tv_overall_streak_count"
+                android:id="@+id/tv_bento_all_activity"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="@color/color_accent_plum"
-                android:textSize="40sp"
-                android:textStyle="bold" />
+                android:layout_height="26dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="-26dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/commissioner_semibold"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:text="@string/dashboard_all_activity"
+                android:textColor="@color/sanctuary_primary"
+                android:textSize="12sp"
+                app:lineHeight="16sp" />
 
             <TextView
-                android:id="@+id/tv_overall_streak_label"
-                android:layout_width="wrap_content"
+                android:id="@+id/tv_dashboard_habits_empty"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/overall_streak_label"
-                android:textColor="@color/color_text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_bento_tile_surface_low"
+                android:fontFamily="@font/commissioner_regular"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/no_habits_yet"
+                android:textColor="@color/sanctuary_on_surface_variant"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_dashboard_habit_streaks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <!-- Bento Task Queue Header (Direct child for structural ordering test) -->
+            <TextView
+                android:id="@+id/tv_pending_tasks_header"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/crimson_pro_semibold"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:text="@string/dashboard_task_queue"
+                android:textColor="@color/sanctuary_on_surface"
+                android:textSize="20sp"
+                app:lineHeight="26sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="26dp"
+                android:layout_marginTop="-26dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/crimson_pro_semibold"
+                    android:includeFontPadding="false"
+                    android:text="@string/dashboard_task_queue"
+                    android:textSize="20sp"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/tv_bento_tasks_queue_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_bento_beta_badge"
+                    android:fontFamily="@font/commissioner_medium"
+                    android:includeFontPadding="false"
+                    android:paddingStart="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="4dp"
+                    android:text="0 left"
+                    android:textColor="@color/sanctuary_on_secondary_container"
+                    android:textSize="12sp"
+                    app:lineHeight="14sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tv_bento_open_tasker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/commissioner_semibold"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:text="@string/dashboard_open_tasker"
+                    android:textColor="@color/sanctuary_primary"
+                    android:textSize="12sp"
+                    app:lineHeight="16sp" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tv_overall_streak_status"
+                android:id="@+id/tv_dashboard_tasks_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_bento_tile_surface_low"
+                android:fontFamily="@font/commissioner_regular"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/dashboard_queue_clear"
+                android:textColor="@color/sanctuary_on_surface_variant"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_dashboard_pending_tasks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Two Floating Destination Pills on Both Sides -->
+    <LinearLayout
+        android:id="@+id/ll_floating_nav_pills"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/pill_nav_tasks"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_bento_pill_tasks"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_bento_pill_tasks" />
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/color_text_secondary"
-                android:textSize="13sp" />
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/commissioner_semibold"
+                android:includeFontPadding="false"
+                android:text="@string/dashboard_nav_tasks"
+                android:textColor="@color/sanctuary_on_surface"
+                android:textSize="14sp"
+                app:lineHeight="18sp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_habit_streaks_header"
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/pill_nav_habits"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="8dp"
-            android:text="@string/habit_streaks_header"
-            android:textColor="@color/color_text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:background="@drawable/bg_bento_pill_habits"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
 
-        <TextView
-            android:id="@+id/tv_dashboard_habits_empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_surface_flat"
-            android:padding="14dp"
-            android:text="@string/no_habits_yet"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="14sp"
-            android:visibility="gone" />
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_bento_pill_habits" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_dashboard_habit_streaks"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never" />
-
-        <TextView
-            android:id="@+id/tv_pending_tasks_header"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="8dp"
-            android:text="@string/pending_tasks_header"
-            android:textColor="@color/color_text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tv_dashboard_tasks_empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_surface_flat"
-            android:padding="14dp"
-            android:text="@string/no_pending_tasks"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="14sp"
-            android:visibility="gone" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_dashboard_pending_tasks"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never" />
-
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/commissioner_semibold"
+                android:includeFontPadding="false"
+                android:text="@string/dashboard_nav_habits"
+                android:textColor="@color/sanctuary_on_primary"
+                android:textSize="14sp"
+                app:lineHeight="18sp" />
+        </LinearLayout>
     </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+
+</FrameLayout>
