@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.widget.ImageButton
 import com.fybitq.beta.FybitQApp
 import com.fybitq.beta.R
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -34,6 +35,9 @@ class AddHabitBottomSheet : BottomSheetDialogFragment() {
         tilHabitName = view.findViewById(R.id.til_habit_name)
         etHabitName = view.findViewById(R.id.et_habit_name)
         btnSaveHabit = view.findViewById(R.id.btn_save_habit)
+        view.findViewById<ImageButton>(R.id.btn_close_add_habit).setOnClickListener {
+            dismissAllowingStateLoss()
+        }
 
         btnSaveHabit.setOnClickListener {
             submitHabit()
@@ -54,6 +58,12 @@ class AddHabitBottomSheet : BottomSheetDialogFragment() {
                 else -> false
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.setBackgroundResource(android.R.color.transparent)
     }
 
     private fun submitHabit() {

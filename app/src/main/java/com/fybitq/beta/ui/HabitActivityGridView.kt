@@ -32,40 +32,40 @@ class HabitActivityGridView @JvmOverloads constructor(
     private val density = resources.displayMetrics.density
     private val cellSizePx = 14f * density
     private val cellGapPx = 4f * density
-    private val cornerRadiusPx = 3f * density
+    private val cornerRadiusPx = 4f * density
     private val gridPaddingPx = 4f * density
     private val strokeWidthPx = 1.5f * density
 
     private val donePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.color_primary_rose)
+        color = ContextCompat.getColor(context, R.color.sanctuary_tertiary)
     }
 
     private val missedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.color_grid_missed)
+        color = ContextCompat.getColor(context, R.color.sanctuary_error)
     }
 
     private val outOfRangePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.color_bg_secondary)
+        color = ContextCompat.getColor(context, R.color.sanctuary_surface_container_high)
     }
 
     private val todayFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = ContextCompat.getColor(context, R.color.color_bg_primary)
+        color = ContextCompat.getColor(context, R.color.sanctuary_surface_container_lowest)
     }
 
     private val todayStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = strokeWidthPx
-        color = ContextCompat.getColor(context, R.color.color_accent_plum)
+        color = ContextCompat.getColor(context, R.color.sanctuary_primary)
     }
 
     private val selectedStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = strokeWidthPx
-        color = ContextCompat.getColor(context, R.color.color_text_primary)
+        color = ContextCompat.getColor(context, R.color.sanctuary_on_surface)
     }
 
     private val cellRect = RectF()

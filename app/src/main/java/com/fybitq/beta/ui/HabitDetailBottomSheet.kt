@@ -12,6 +12,7 @@ import com.fybitq.beta.R
 import com.fybitq.beta.domain.DayStatus
 import com.fybitq.beta.domain.StreakCalculator
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import kotlin.math.ceil
 
 class HabitDetailBottomSheet : BottomSheetDialogFragment() {
 
@@ -33,7 +34,10 @@ class HabitDetailBottomSheet : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val tvHabitName: TextView = view.findViewById(R.id.tv_detail_habit_name)
+        val tvHabitStreak: TextView = view.findViewById(R.id.tv_detail_habit_streak)
+        val tvActivityLabel: TextView = view.findViewById(R.id.tv_activity_grid_label)
         val btnDeleteHabit: ImageButton = view.findViewById(R.id.btn_delete_habit)
+        val btnClose: ImageButton = view.findViewById(R.id.btn_close_habit_detail)
         val hsvActivityGrid: HorizontalScrollView = view.findViewById(R.id.hsv_activity_grid)
         val activityGrid: HabitActivityGridView = view.findViewById(R.id.activity_grid)
         val tvGridSelectedDate: TextView = view.findViewById(R.id.tv_grid_selected_date)
@@ -46,14 +50,17 @@ class HabitDetailBottomSheet : BottomSheetDialogFragment() {
         }
 
         tvHabitName.text = summary.habit.name
+        tvHabitStreak.text = "${summary.currentStreak} day streak"
 
         val today = container.dateProvider.today()
         val cells = StreakCalculator.buildHabitGridCells(
             habit = summary.habit,
             completedDates = summary.completedDates,
             today = today,
-            minWeeks = 16
+            minWeeks = 12
         )
+        val weeks = ceil(cells.size / 7.0).toInt().coerceAtLeast(12)
+        tvActivityLabel.text = "Activity (Last $weeks Weeks)"
         activityGrid.setGridCells(cells)
 
         val doneCount = cells.count { it.status == DayStatus.DONE }
@@ -69,10 +76,20 @@ class HabitDetailBottomSheet : BottomSheetDialogFragment() {
             hsvActivityGrid.fullScroll(View.FOCUS_RIGHT)
         }
 
+        btnClose.setOnClickListener {
+            dismissAllowingStateLoss()
+        }
+
         btnDeleteHabit.setOnClickListener {
             (requireActivity().application as FybitQApp).container.repository.deleteHabit(habitId)
             dismiss()
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.setBackgroundResource(android.R.color.transparent)
     }
 
     companion object {

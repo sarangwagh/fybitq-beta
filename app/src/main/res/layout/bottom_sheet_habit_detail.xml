@@ -1,105 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/color_bg_primary"
+    android:background="@drawable/bg_bento_bottom_sheet"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_bento_drag_handle" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tv_detail_habit_name"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/color_text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/tv_detail_habit_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/crimson_pro_semibold"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:textColor="@color/sanctuary_on_surface"
+                android:textSize="20sp"
+                app:lineHeight="26sp" />
+
+            <TextView
+                android:id="@+id/tv_detail_habit_streak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/commissioner_semibold"
+                android:includeFontPadding="false"
+                android:textColor="@color/sanctuary_on_surface_variant"
+                android:textSize="12sp"
+                app:lineHeight="16sp" />
+        </LinearLayout>
 
         <ImageButton
             android:id="@+id/btn_delete_habit"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_bento_circle_error_container"
             android:contentDescription="@string/delete_habit"
-            android:src="@drawable/ic_trash" />
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_bento_trash" />
+
+        <ImageButton
+            android:id="@+id/btn_close_habit_detail"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_bento_circle_surface_container"
+            android:contentDescription="@string/tasker_close"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_bento_close" />
     </LinearLayout>
-
-    <HorizontalScrollView
-        android:id="@+id/hsv_activity_grid"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:scrollbars="none">
-
-        <com.fybitq.beta.ui.HabitActivityGridView
-            android:id="@+id/activity_grid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-    </HorizontalScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_bento_tile_surface_low"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <View
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:background="@drawable/bg_pill_rose" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_activity_grid_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/commissioner_semibold"
+                android:includeFontPadding="false"
+                android:textColor="@color/sanctuary_on_surface"
+                android:textSize="12sp"
+                app:lineHeight="16sp" />
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_bento_square_done" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="12dp"
+                android:fontFamily="@font/commissioner_medium"
+                android:includeFontPadding="false"
+                android:text="@string/done"
+                android:textColor="@color/sanctuary_on_surface_variant"
+                android:textSize="12sp"
+                app:lineHeight="14sp" />
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/bg_bento_square_missed" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/commissioner_medium"
+                android:includeFontPadding="false"
+                android:text="@string/missed"
+                android:textColor="@color/sanctuary_on_surface_variant"
+                android:textSize="12sp"
+                app:lineHeight="14sp" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/hsv_activity_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:scrollbars="none">
+
+            <com.fybitq.beta.ui.HabitActivityGridView
+                android:id="@+id/activity_grid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </HorizontalScrollView>
 
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/tv_grid_selected_date"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="14dp"
-            android:text="@string/done"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="12sp" />
-
-        <View
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:background="@color/color_grid_missed" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="14dp"
-            android:text="@string/missed"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="12sp" />
-
-        <View
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:background="@drawable/bg_pill_plum_outline" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:text="@string/today"
-            android:textColor="@color/color_text_secondary"
-            android:textSize="12sp" />
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/commissioner_medium"
+            android:includeFontPadding="false"
+            android:textColor="@color/sanctuary_on_surface_variant"
+            android:textSize="12sp"
+            app:lineHeight="16sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tv_grid_selected_date"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:textColor="@color/color_text_secondary"
-        android:textSize="13sp" />
 
 </LinearLayout>
