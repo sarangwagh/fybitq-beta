@@ -278,9 +278,9 @@ class AppFlowRobolectricTest {
         layoutRoot(activity)
 
         val rvTasks = taskerFragment.requireView().findViewById<RecyclerView>(R.id.rv_tasks)
-        // Rows: [Pending header, "Send beta build", Completed header]
+        // Rows: [To Do header, "Send beta build", Completed header]
         assertEquals(3, rvTasks.adapter?.itemCount)
-        assertEquals("Pending", rvTasks.getChildAt(0).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
+        assertEquals("To Do", rvTasks.getChildAt(0).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
         assertEquals("Send beta build", rvTasks.getChildAt(1).findViewById<TextView>(R.id.tv_task_title).text.toString())
         assertEquals("Completed", rvTasks.getChildAt(2).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
 
@@ -301,11 +301,12 @@ class AppFlowRobolectricTest {
         idleMain()
         layoutRoot(activity)
 
-        // Now rows: [Pending header, Completed header, "Send beta build"]
-        assertEquals(3, rvTasksReloaded.adapter?.itemCount)
-        assertEquals("Pending", rvTasksReloaded.getChildAt(0).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
-        assertEquals("Completed", rvTasksReloaded.getChildAt(1).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
-        assertEquals("Send beta build", rvTasksReloaded.getChildAt(2).findViewById<TextView>(R.id.tv_task_title).text.toString())
+        // Now rows: [To Do header, empty To Do card, Completed header, "Send beta build"]
+        assertEquals(4, rvTasksReloaded.adapter?.itemCount)
+        assertEquals("To Do", rvTasksReloaded.getChildAt(0).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
+        assertEquals("All tasks completed for today.", rvTasksReloaded.getChildAt(1).findViewById<TextView>(R.id.tv_task_empty_card).text.toString())
+        assertEquals("Completed", rvTasksReloaded.getChildAt(2).findViewById<TextView>(R.id.tv_task_section_header).text.toString())
+        assertEquals("Send beta build", rvTasksReloaded.getChildAt(3).findViewById<TextView>(R.id.tv_task_title).text.toString())
 
         // Return to Dashboard and verify Pending Tasks is now empty
         bottomNav.selectedItemId = R.id.nav_dashboard

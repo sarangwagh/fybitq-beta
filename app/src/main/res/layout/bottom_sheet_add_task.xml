@@ -3,55 +3,112 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/color_bg_primary"
+    android:background="@drawable/bg_bento_bottom_sheet"
     android:orientation="vertical"
     android:padding="24dp">
 
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_bento_drag_handle" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_add_task_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/crimson_pro_semibold"
+            android:includeFontPadding="false"
+            android:text="@string/new_task"
+            android:textColor="@color/sanctuary_on_surface"
+            android:textSize="20sp"
+            app:lineHeight="26sp" />
+
+        <ImageButton
+            android:id="@+id/btn_close_add_task"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_bento_circle_surface_container"
+            android:contentDescription="@string/tasker_close"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_bento_close" />
+    </LinearLayout>
+
     <TextView
-        android:id="@+id/tv_add_task_title"
+        android:id="@+id/tv_task_title_field_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/new_task"
-        android:textColor="@color/color_text_primary"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/commissioner_semibold"
+        android:includeFontPadding="false"
+        android:text="@string/task_title_hint"
+        android:textColor="@color/sanctuary_on_surface_variant"
+        android:textSize="12sp"
+        app:lineHeight="16sp" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_task_title"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="@string/task_title_hint"
-        app:boxBackgroundColor="@color/color_surface"
+        android:layout_marginTop="4dp"
+        app:boxBackgroundColor="@color/sanctuary_surface_container_lowest"
         app:boxCornerRadiusBottomEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="@color/color_accent_plum">
+        app:boxStrokeColor="@color/bento_input_stroke"
+        app:boxStrokeWidth="1dp"
+        app:boxStrokeWidthFocused="1.5dp"
+        app:hintEnabled="false">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_task_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/commissioner_regular"
+            android:hint="@string/tasker_input_placeholder"
             android:imeOptions="actionDone"
             android:inputType="textCapSentences"
             android:maxLines="1"
-            android:textColor="@color/color_text_primary" />
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
+            android:textColor="@color/sanctuary_on_surface"
+            android:textColorHint="#99544246"
+            android:textSize="16sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_save_task"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:fontFamily="@font/commissioner_semibold"
+        android:includeFontPadding="false"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="44dp"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="12dp"
         android:stateListAnimator="@null"
         android:text="@string/add_task"
         android:textAllCaps="false"
-        android:textColor="@color/color_text_on_rose"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/color_primary_rose"
+        android:textColor="@color/sanctuary_on_primary"
+        android:textSize="14sp"
+        app:backgroundTint="@color/sanctuary_primary"
         app:cornerRadius="12dp"
         app:elevation="0dp" />
 

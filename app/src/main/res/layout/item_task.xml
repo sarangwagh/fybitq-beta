@@ -1,32 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_task_item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_card_flat"
+    android:background="@drawable/bg_bento_task_card"
+    android:clickable="true"
+    android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="10dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="14dp"
-    android:paddingBottom="8dp">
+    android:padding="12dp">
 
-    <CheckBox
-        android:id="@+id/cb_task_done"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:buttonTint="@color/color_primary_rose"
-        android:contentDescription="@string/mark_done"
-        android:minWidth="48dp"
-        android:minHeight="48dp" />
+    <FrameLayout
+        android:layout_width="32dp"
+        android:layout_height="32dp">
+
+        <FrameLayout
+            android:id="@+id/fl_task_icon_circle"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_bento_circle_surface_container">
+
+            <ImageView
+                android:id="@+id/iv_task_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_bento_task_circle" />
+        </FrameLayout>
+
+        <CheckBox
+            android:id="@+id/cb_task_done"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@android:color/transparent"
+            android:button="@null"
+            android:contentDescription="@string/mark_done" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/tv_task_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:layout_weight="1"
-        android:textColor="@color/color_text_primary"
-        android:textSize="15sp" />
+        android:ellipsize="end"
+        android:fontFamily="@font/commissioner_semibold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/sanctuary_on_surface"
+        android:textSize="16sp"
+        app:lineHeight="22sp" />
+
+    <TextView
+        android:id="@+id/tv_task_status_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bento_todo_pill"
+        android:fontFamily="@font/commissioner_medium"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:text="@string/dashboard_todo_pill"
+        android:textColor="@color/sanctuary_on_surface_variant"
+        android:textSize="12sp"
+        app:lineHeight="14sp" />
 
 </LinearLayout>

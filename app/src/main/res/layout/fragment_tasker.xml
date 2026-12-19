@@ -1,49 +1,409 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tasker_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_bg_secondary"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/sanctuary_surface">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_add_task"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tasker_scroll"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:stateListAnimator="@null"
-        android:text="@string/add_task"
-        android:textAllCaps="false"
-        android:textColor="@color/color_text_on_rose"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/color_primary_rose"
-        app:cornerRadius="12dp"
-        app:elevation="0dp"
-        app:icon="@drawable/ic_add"
-        app:iconGravity="textStart"
-        app:iconTint="@color/color_text_on_rose" />
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
-    <TextView
-        android:id="@+id/tv_tasks_empty"
+        <LinearLayout
+            android:id="@+id/ll_tasker_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="112dp">
+
+            <!-- Editorial Masthead -->
+            <LinearLayout
+                android:id="@+id/ll_tasker_masthead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:id="@+id/tv_tasker_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/commissioner_medium"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.1"
+                        android:textAllCaps="true"
+                        android:textColor="@color/sanctuary_on_surface_variant"
+                        android:textSize="12sp"
+                        app:lineHeight="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_tasker_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/crimson_pro_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.01"
+                        android:text="@string/tasker_title"
+                        android:textColor="@color/sanctuary_on_surface"
+                        android:textSize="24sp"
+                        app:lineHeight="30sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/pill_tasker_brand"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_bento_brand_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="4dp">
+
+                    <FrameLayout
+                        android:id="@+id/fl_tasker_logo_circle"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_bento_circle_surface_container">
+
+                        <ImageView
+                            android:id="@+id/iv_tasker_brand_logo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="centerCrop"
+                            android:scaleX="1.4"
+                            android:scaleY="1.4"
+                            android:src="@drawable/ic_fybitq_beta_logo" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:fontFamily="@font/commissioner_semibold"
+                        android:includeFontPadding="false"
+                        android:text="@string/dashboard_brand_short"
+                        android:textColor="@color/sanctuary_on_surface"
+                        android:textSize="12sp"
+                        app:lineHeight="16sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_bento_beta_badge"
+                        android:fontFamily="@font/commissioner_medium"
+                        android:includeFontPadding="false"
+                        android:paddingStart="4dp"
+                        android:paddingTop="1dp"
+                        android:paddingEnd="4dp"
+                        android:paddingBottom="1dp"
+                        android:text="@string/dashboard_beta_badge"
+                        android:textColor="@color/sanctuary_on_secondary_container"
+                        android:textSize="12sp"
+                        app:lineHeight="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2-Column Bento Summary Hero (7 cols / 5 cols) -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ll_tasker_hero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:id="@+id/card_tasker_hero_queue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_bento_hero_primary"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/tile_tasker_hero_done"
+                    app:layout_constraintHorizontal_weight="204"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_bento_badge_primary_container"
+                            android:fontFamily="@font/commissioner_medium"
+                            android:includeFontPadding="false"
+                            android:paddingStart="8dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="4dp"
+                            android:text="@string/tasker_hero_queue"
+                            android:textColor="@color/sanctuary_on_primary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="14sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_bento_queue_white" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_tasker_hero_open_count"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/crimson_pro_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.012"
+                            android:text="0"
+                            android:textColor="@color/sanctuary_on_primary"
+                            android:textSize="44sp"
+                            app:lineHeight="48sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/commissioner_semibold"
+                            android:includeFontPadding="false"
+                            android:text="@string/tasker_hero_pending_label"
+                            android:textColor="@color/sanctuary_on_primary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="16sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tile_tasker_hero_done"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_bento_tile_tertiary"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    app:layout_constraintBottom_toBottomOf="@id/card_tasker_hero_queue"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_weight="142"
+                    app:layout_constraintStart_toEndOf="@id/card_tasker_hero_queue"
+                    app:layout_constraintTop_toTopOf="@id/card_tasker_hero_queue">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/commissioner_medium"
+                            android:includeFontPadding="false"
+                            android:text="@string/tasker_hero_done_kicker"
+                            android:textColor="@color/sanctuary_on_tertiary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="14sp" />
+
+                        <FrameLayout
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:background="@drawable/bg_bento_circle_translucent">
+
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_bento_check" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:minHeight="4dp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_tasker_hero_done_ratio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/crimson_pro_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.01"
+                            android:text="0/0"
+                            android:textColor="@color/sanctuary_on_tertiary_container"
+                            android:textSize="24sp"
+                            app:lineHeight="30sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/commissioner_medium"
+                            android:includeFontPadding="false"
+                            android:text="@string/tasker_hero_total_suffix"
+                            android:textColor="@color/sanctuary_on_tertiary_container"
+                            android:textSize="12sp"
+                            app:lineHeight="14sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:minHeight="4dp" />
+
+                    <LinearLayout
+                        android:id="@+id/ll_tasker_hero_segments"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:orientation="horizontal" />
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tv_tasks_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_bento_tile_surface_low"
+                android:fontFamily="@font/commissioner_regular"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/tasker_all_completed"
+                android:textColor="@color/sanctuary_on_surface_variant"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_tasks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Two Floating Action Pills on Both Sides -->
+    <LinearLayout
+        android:id="@+id/ll_tasker_floating_pills"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/bg_surface_flat"
-        android:gravity="center"
-        android:padding="20dp"
-        android:text="@string/no_pending_tasks"
-        android:textColor="@color/color_text_secondary"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_tasks"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="8dp" />
+        <LinearLayout
+            android:id="@+id/pill_tasker_dashboard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_bento_pill_tasks"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
 
-</LinearLayout>
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_bento_pill_dashboard" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/commissioner_semibold"
+                android:includeFontPadding="false"
+                android:text="@string/tasker_nav_dashboard"
+                android:textColor="@color/sanctuary_on_surface"
+                android:textSize="14sp"
+                app:lineHeight="18sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_task"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/commissioner_semibold"
+            android:includeFontPadding="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
+            android:stateListAnimator="@null"
+            android:text="@string/add_task"
+            android:textAllCaps="false"
+            android:textColor="@color/sanctuary_on_primary"
+            android:textSize="14sp"
+            app:backgroundTint="@color/sanctuary_primary"
+            app:cornerRadius="999dp"
+            app:elevation="0dp"
+            app:icon="@drawable/ic_bento_plus"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="16dp"
+            app:iconTint="@color/sanctuary_on_primary" />
+    </LinearLayout>
+
+</FrameLayout>

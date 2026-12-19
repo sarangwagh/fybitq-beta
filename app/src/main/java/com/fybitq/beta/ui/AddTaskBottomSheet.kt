@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.widget.ImageButton
 import com.fybitq.beta.FybitQApp
 import com.fybitq.beta.R
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -34,6 +35,9 @@ class AddTaskBottomSheet : BottomSheetDialogFragment() {
         tilTaskTitle = view.findViewById(R.id.til_task_title)
         etTaskTitle = view.findViewById(R.id.et_task_title)
         btnSaveTask = view.findViewById(R.id.btn_save_task)
+        view.findViewById<ImageButton>(R.id.btn_close_add_task).setOnClickListener {
+            dismissAllowingStateLoss()
+        }
 
         btnSaveTask.setOnClickListener {
             submitTask()
@@ -54,6 +58,12 @@ class AddTaskBottomSheet : BottomSheetDialogFragment() {
                 else -> false
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.setBackgroundResource(android.R.color.transparent)
     }
 
     private fun submitTask() {

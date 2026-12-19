@@ -1,10 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/tv_task_section_header"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ll_task_section_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="10dp"
-    android:paddingBottom="6dp"
-    android:textColor="@color/color_accent_plum"
-    android:textSize="14sp"
-    android:textStyle="bold" />
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/tv_task_section_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/crimson_pro_semibold"
+        android:includeFontPadding="false"
+        android:textColor="@color/sanctuary_on_surface"
+        android:textSize="20sp"
+        app:lineHeight="26sp" />
+
+    <TextView
+        android:id="@+id/tv_task_section_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_bento_beta_badge"
+        android:fontFamily="@font/commissioner_medium"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:textColor="@color/sanctuary_on_secondary_container"
+        android:textSize="12sp"
+        app:lineHeight="14sp" />
+
+</LinearLayout>

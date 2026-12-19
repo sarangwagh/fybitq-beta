@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tv_task_empty_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_bento_tile_surface_low"
+    android:fontFamily="@font/commissioner_regular"
+    android:gravity="center"
+    android:padding="16dp"
+    android:text="@string/tasker_all_completed"
+    android:textColor="@color/sanctuary_on_surface_variant"
+    android:textSize="14sp"
+    app:lineHeight="20sp" />
