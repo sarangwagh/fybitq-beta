@@ -7,16 +7,22 @@ import android.view.ViewGroup
 import android.widget.HorizontalScrollView
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.fybitq.beta.FybitQApp
 import com.fybitq.beta.R
 import com.fybitq.beta.domain.DayStatus
 import com.fybitq.beta.domain.StreakCalculator
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlin.math.ceil
 
 class HabitDetailBottomSheet : BottomSheetDialogFragment() {
 
     private var habitId: Long = -1L
+
+    override fun getTheme(): Int = R.style.Theme_FybitQ_BottomSheetDialog
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +39,14 @@ class HabitDetailBottomSheet : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val basePad = (24f * resources.displayMetrics.density).toInt()
+        ViewCompat.setOnApplyWindowInsetsListener(view) { target, windowInsets ->
+            val bottomInset = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
+            target.setPadding(basePad, basePad, basePad, basePad + bottomInset)
+            windowInsets
+        }
+
         val tvHabitName: TextView = view.findViewById(R.id.tv_detail_habit_name)
         val tvHabitStreak: TextView = view.findViewById(R.id.tv_detail_habit_streak)
         val tvActivityLabel: TextView = view.findViewById(R.id.tv_activity_grid_label)
@@ -88,8 +102,12 @@ class HabitDetailBottomSheet : BottomSheetDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-            ?.setBackgroundResource(android.R.color.transparent)
+        val sheet = dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+        sheet?.setBackgroundResource(android.R.color.transparent)
+        (dialog as? BottomSheetDialog)?.behavior?.apply {
+            skipCollapsed = true
+            state = BottomSheetBehavior.STATE_EXPANDED
+        }
     }
 
     companion object {

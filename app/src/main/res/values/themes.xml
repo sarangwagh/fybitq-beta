@@ -1,24 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.FybitQ" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/color_primary_rose</item>
-        <item name="colorOnPrimary">@color/color_text_on_rose</item>
-        <item name="colorPrimaryContainer">@color/color_primary_rose_light</item>
-        <item name="colorOnPrimaryContainer">@color/color_accent_plum</item>
-        <item name="colorSecondary">@color/color_accent_plum</item>
+        <item name="colorPrimary">@color/sanctuary_primary</item>
+        <item name="colorOnPrimary">@color/sanctuary_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sanctuary_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sanctuary_on_primary_container</item>
+        <item name="colorSecondary">@color/sanctuary_secondary</item>
         <item name="colorOnSecondary">@color/color_text_on_rose</item>
-        <item name="colorSecondaryContainer">@color/color_accent_plum_light</item>
-        <item name="colorOnSecondaryContainer">@color/color_accent_plum</item>
-        <item name="colorSurface">@color/color_bg_primary</item>
-        <item name="colorOnSurface">@color/color_text_primary</item>
-        <item name="colorSurfaceVariant">@color/color_surface</item>
-        <item name="colorOnSurfaceVariant">@color/color_text_secondary</item>
-        <item name="colorOutline">@color/color_surface_border</item>
-        <item name="colorError">@color/color_error</item>
-        <item name="android:colorBackground">@color/color_bg_secondary</item>
-        <item name="android:windowBackground">@color/color_bg_secondary</item>
-        <item name="android:statusBarColor">@color/color_bg_primary</item>
+        <item name="colorSecondaryContainer">@color/sanctuary_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sanctuary_on_secondary_container</item>
+        <item name="colorTertiary">@color/sanctuary_tertiary</item>
+        <item name="colorOnTertiary">@color/sanctuary_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/sanctuary_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sanctuary_on_tertiary_container</item>
+        <item name="colorSurface">@color/sanctuary_surface_container_lowest</item>
+        <item name="colorOnSurface">@color/sanctuary_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sanctuary_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/sanctuary_on_surface_variant</item>
+        <item name="colorOutline">@color/sanctuary_outline_variant</item>
+        <item name="colorError">@color/sanctuary_error</item>
+        <item name="android:colorBackground">@color/sanctuary_surface</item>
+        <item name="android:windowBackground">@color/sanctuary_surface</item>
+        <item name="android:statusBarColor">@color/sanctuary_surface</item>
+        <item name="android:navigationBarColor">@color/sanctuary_surface</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.FybitQ.BottomSheetDialog</item>
+    </style>
+
+    <style name="Theme.FybitQ.BottomSheetDialog" parent="Theme.Material3.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.FybitQ.BottomSheet</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.4</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sanctuary_surface_container_lowest</item>
+        <item name="colorPrimary">@color/sanctuary_primary</item>
+        <item name="colorOnPrimary">@color/sanctuary_on_primary</item>
+        <item name="colorSurface">@color/sanctuary_surface_container_lowest</item>
+        <item name="colorOnSurface">@color/sanctuary_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sanctuary_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/sanctuary_on_surface_variant</item>
+        <item name="colorOutline">@color/sanctuary_outline_variant</item>
+        <item name="colorError">@color/sanctuary_error</item>
+    </style>
+
+    <style name="Widget.FybitQ.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:elevation">0dp</item>
+        <item name="shapeAppearanceOverlay">@null</item>
     </style>
 
     <style name="Theme.FybitQ.QuickAddDialog" parent="Theme.Material3.Light.Dialog">
