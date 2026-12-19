@@ -28,4 +28,51 @@
     <string name="no_pending_tasks">No pending tasks</string>
     <string name="error_empty_habit_name">Please enter a habit name</string>
     <string name="error_empty_task_title">Please enter a task title</string>
+
+    <!-- DashboardV2 template strings -->
+    <string name="dashboard_title">Daily Sanctuary</string>
+    <string name="dashboard_brand_short">FybitQ</string>
+    <string name="dashboard_beta_badge">B</string>
+    <string name="dashboard_streak_active">ACTIVE</string>
+    <string name="dashboard_streak_locked_in">LOCKED IN</string>
+    <string name="dashboard_streak_broken">BROKEN</string>
+    <string name="dashboard_streak_unit">Day Overall Streak</string>
+    <string name="dashboard_lock_all">Lock All</string>
+    <string name="dashboard_break">Break</string>
+    <string name="dashboard_habits_kicker">HABITS</string>
+    <string name="dashboard_habits_done_suffix">done</string>
+    <string name="dashboard_tasks_kicker">TASKS</string>
+    <string name="dashboard_tasks_open_suffix">open</string>
+    <string name="dashboard_todays_habits">Today\'s Habits</string>
+    <string name="dashboard_all_activity">All activity</string>
+    <string name="dashboard_task_queue">Task Queue</string>
+    <string name="dashboard_open_tasker">Open Tasker</string>
+    <string name="dashboard_todo_pill">To Do</string>
+    <string name="dashboard_queue_clear">Queue clear for today.</string>
+    <string name="dashboard_nav_tasks">Tasks</string>
+    <string name="dashboard_nav_habits">Habits</string>
+
+    <!-- TaskerV2 template strings -->
+    <string name="tasker_title">Today\'s Tasks</string>
+    <string name="tasker_kicker_prefix">TASKER</string>
+    <string name="tasker_hero_queue">QUEUE</string>
+    <string name="tasker_hero_pending_label">Pending Tasks</string>
+    <string name="tasker_hero_done_kicker">DONE</string>
+    <string name="tasker_hero_total_suffix">total</string>
+    <string name="tasker_section_todo">To Do</string>
+    <string name="tasker_all_completed">All tasks completed for today.</string>
+    <string name="tasker_nav_dashboard">Dashboard</string>
+    <string name="tasker_input_placeholder">e.g., Send weekly update</string>
+    <string name="tasker_close">Close</string>
+
+    <!-- HabitTrackerV2 template strings -->
+    <string name="habits_title">Habit Tracker</string>
+    <string name="habits_kicker_prefix">HABITS</string>
+    <string name="habits_hero_today_kicker">TODAY</string>
+    <string name="habits_section_tracked">Tracked Habits</string>
+    <string name="habits_tap_for_log">Tap for log</string>
+    <string name="habits_mark">Mark</string>
+    <string name="habits_empty_bento">No habits tracked yet. Tap Add Habit to begin.</string>
+    <string name="habits_input_placeholder">e.g., Stretch for 10 minutes</string>
+    <string name="habits_start_tracking">Start Tracking</string>
 </resources>

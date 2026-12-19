@@ -13,4 +13,31 @@
     <color name="color_text_secondary">#6E6268</color>
     <color name="color_text_on_rose">#FFFFFF</color>
     <color name="color_error">#B3264E</color>
+
+    <!-- Blossom Sanctuary tokens (DashboardV2) -->
+    <color name="sanctuary_primary">#803048</color>
+    <color name="sanctuary_on_primary">#FFFFFF</color>
+    <color name="sanctuary_primary_container">#9E4760</color>
+    <color name="sanctuary_on_primary_container">#FFD7DE</color>
+    <color name="sanctuary_secondary">#7E525C</color>
+    <color name="sanctuary_secondary_container">#FEC6D1</color>
+    <color name="sanctuary_on_secondary_container">#7A4F59</color>
+    <color name="sanctuary_tertiary">#095821</color>
+    <color name="sanctuary_on_tertiary">#FFFFFF</color>
+    <color name="sanctuary_tertiary_container">#2A7137</color>
+    <color name="sanctuary_on_tertiary_container">#A7F3AA</color>
+    <color name="sanctuary_error">#BA1A1A</color>
+    <color name="sanctuary_on_error">#FFFFFF</color>
+    <color name="sanctuary_error_container">#FFDAD6</color>
+    <color name="sanctuary_on_error_container">#93000A</color>
+    <color name="sanctuary_surface">#FFF8F7</color>
+    <color name="sanctuary_surface_container_lowest">#FFFFFF</color>
+    <color name="sanctuary_surface_container_low">#FFF0F2</color>
+    <color name="sanctuary_surface_container">#FAEAEC</color>
+    <color name="sanctuary_surface_container_high">#F5E4E6</color>
+    <color name="sanctuary_on_surface">#22191B</color>
+    <color name="sanctuary_on_surface_variant">#544246</color>
+    <color name="sanctuary_outline_variant">#D9C1C4</color>
+    <color name="sanctuary_white_20">#33FFFFFF</color>
+    <color name="sanctuary_white_25">#40FFFFFF</color>
 </resources>
