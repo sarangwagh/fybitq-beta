@@ -3,7 +3,7 @@
     android:id="@+id/widget_task_item_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_surface_flat"
+    android:background="@drawable/bg_widget_task_item"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="10dp"
@@ -11,22 +11,47 @@
     android:paddingEnd="10dp"
     android:paddingBottom="8dp">
 
-    <ImageView
-        android:id="@+id/iv_widget_task_checkbox"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:contentDescription="@string/mark_done"
-        android:src="@drawable/bg_checkbox_unchecked" />
+    <FrameLayout
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/bg_bento_circle_surface_container">
+
+        <ImageView
+            android:id="@+id/iv_widget_task_checkbox"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/mark_done"
+            android:src="@drawable/ic_bento_task_circle" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/tv_widget_task_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
         android:ellipsize="end"
+        android:fontFamily="@font/commissioner_semibold"
+        android:includeFontPadding="false"
         android:maxLines="2"
-        android:textColor="@color/color_text_primary"
+        android:textColor="@color/sanctuary_on_surface"
         android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tv_widget_task_todo_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bento_todo_pill"
+        android:fontFamily="@font/commissioner_medium"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:text="@string/dashboard_todo_pill"
+        android:textColor="@color/sanctuary_on_surface_variant"
+        android:textSize="11sp" />
 
 </LinearLayout>

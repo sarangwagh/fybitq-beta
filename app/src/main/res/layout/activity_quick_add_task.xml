@@ -3,42 +3,85 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_card_flat"
-    android:minWidth="300dp"
+    android:background="@drawable/bg_bento_task_card"
+    android:minWidth="320dp"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:padding="24dp">
 
-    <TextView
-        android:id="@+id/tv_quick_add_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/new_task"
-        android:textColor="@color/color_text_primary"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_quick_add_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/crimson_pro_semibold"
+            android:includeFontPadding="false"
+            android:text="@string/new_task"
+            android:textColor="@color/sanctuary_on_surface"
+            android:textSize="20sp"
+            app:lineHeight="26sp" />
+
+        <ImageButton
+            android:id="@+id/btn_quick_add_close"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_bento_circle_surface_container"
+            android:contentDescription="@string/tasker_close"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_bento_close" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/commissioner_semibold"
+        android:includeFontPadding="false"
+        android:text="@string/task_title_hint"
+        android:textColor="@color/sanctuary_on_surface_variant"
+        android:textSize="12sp"
+        app:lineHeight="16sp" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_quick_task_title"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:hint="@string/task_title_hint"
-        app:boxBackgroundColor="@color/color_surface"
+        android:layout_marginTop="4dp"
+        app:boxBackgroundColor="@color/sanctuary_surface_container_lowest"
         app:boxCornerRadiusBottomEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="@color/color_accent_plum">
+        app:boxStrokeColor="@color/bento_input_stroke"
+        app:boxStrokeErrorColor="@color/sanctuary_error"
+        app:boxStrokeWidth="1dp"
+        app:boxStrokeWidthFocused="1.5dp"
+        app:errorTextColor="@color/sanctuary_error"
+        app:hintEnabled="false">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_quick_task_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/commissioner_regular"
+            android:hint="@string/tasker_input_placeholder"
             android:imeOptions="actionDone"
             android:inputType="textCapSentences"
             android:maxLines="2"
-            android:textColor="@color/color_text_primary" />
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
+            android:textColor="@color/sanctuary_on_surface"
+            android:textColorHint="#99544246"
+            android:textSize="16sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <LinearLayout
@@ -50,21 +93,48 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_quick_add_cancel"
-            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/commissioner_semibold"
+            android:includeFontPadding="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="40dp"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp"
+            android:stateListAnimator="@null"
             android:text="@string/cancel"
-            android:textColor="@color/color_accent_plum" />
+            android:textAllCaps="false"
+            android:textColor="@color/sanctuary_on_surface"
+            android:textSize="14sp"
+            app:backgroundTint="@color/sanctuary_surface_container"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_quick_add_save"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:backgroundTint="@color/color_primary_rose"
+            android:fontFamily="@font/commissioner_semibold"
+            android:includeFontPadding="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="40dp"
+            android:paddingStart="20dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="10dp"
+            android:stateListAnimator="@null"
             android:text="@string/add"
-            android:textColor="@color/color_text_on_rose"
-            app:cornerRadius="100dp" />
+            android:textAllCaps="false"
+            android:textColor="@color/sanctuary_on_primary"
+            android:textSize="14sp"
+            app:backgroundTint="@color/sanctuary_primary"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
     </LinearLayout>
 
 </LinearLayout>

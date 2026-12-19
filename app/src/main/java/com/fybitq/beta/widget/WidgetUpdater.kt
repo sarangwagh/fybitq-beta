@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 import com.fybitq.beta.FybitQApp
 import com.fybitq.beta.R
 
@@ -35,6 +36,27 @@ object WidgetUpdater {
         for (appWidgetId in widgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_habits)
             views.setTextViewText(R.id.tv_widget_overall_streak, "${snapshot.overallStreak}d")
+            if (snapshot.areAllActiveHabitsDoneToday) {
+                views.setInt(
+                    R.id.tv_widget_overall_streak,
+                    "setBackgroundResource",
+                    R.drawable.bg_bento_badge_tertiary_container
+                )
+                views.setTextColor(
+                    R.id.tv_widget_overall_streak,
+                    ContextCompat.getColor(context, R.color.sanctuary_on_tertiary_container)
+                )
+            } else {
+                views.setInt(
+                    R.id.tv_widget_overall_streak,
+                    "setBackgroundResource",
+                    R.drawable.bg_bento_beta_badge
+                )
+                views.setTextColor(
+                    R.id.tv_widget_overall_streak,
+                    ContextCompat.getColor(context, R.color.sanctuary_on_secondary_container)
+                )
+            }
 
             val serviceIntent = Intent(context, HabitWidgetService::class.java).apply {
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
@@ -82,8 +104,12 @@ object WidgetUpdater {
         )
         if (widgetIds.isEmpty()) return
 
+        val app = context.applicationContext as FybitQApp
+        val pendingCount = app.container.repository.getPendingTasks().size
+
         for (appWidgetId in widgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_tasks)
+            views.setTextViewText(R.id.tv_widget_tasks_count, "$pendingCount left")
 
             val serviceIntent = Intent(context, TaskerWidgetService::class.java).apply {
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
@@ -115,6 +141,7 @@ object WidgetUpdater {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.btn_widget_add_task, quickAddPendingIntent)
+            views.setOnClickPendingIntent(R.id.ll_widget_quick_add_box, quickAddPendingIntent)
 
             val openAppIntent = Intent().apply {
                 setClassName(context.packageName, MAIN_ACTIVITY_CLASS)

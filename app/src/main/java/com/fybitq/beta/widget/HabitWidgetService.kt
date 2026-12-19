@@ -45,22 +45,36 @@ private class HabitRemoteViewsFactory(
         views.setTextViewText(R.id.tv_widget_habit_streak, "${summary.currentStreak}d")
 
         if (summary.isDoneToday) {
+            views.setInt(
+                R.id.widget_habit_item_root,
+                "setBackgroundResource",
+                R.drawable.bg_widget_habit_done
+            )
             views.setTextViewText(R.id.tv_widget_habit_status, context.getString(R.string.done))
-            views.setInt(R.id.tv_widget_habit_status, "setBackgroundResource", R.drawable.bg_pill_rose)
+            views.setInt(
+                R.id.tv_widget_habit_status,
+                "setBackgroundResource",
+                R.drawable.bg_bento_badge_tertiary_container
+            )
             views.setTextColor(
                 R.id.tv_widget_habit_status,
-                ContextCompat.getColor(context, R.color.color_text_on_rose)
+                ContextCompat.getColor(context, R.color.sanctuary_on_tertiary_container)
             )
         } else {
+            views.setInt(
+                R.id.widget_habit_item_root,
+                "setBackgroundResource",
+                R.drawable.bg_widget_habit_pending
+            )
             views.setTextViewText(R.id.tv_widget_habit_status, context.getString(R.string.mark_done))
             views.setInt(
                 R.id.tv_widget_habit_status,
                 "setBackgroundResource",
-                R.drawable.bg_pill_plum_outline
+                R.drawable.bg_bento_pill_mark
             )
             views.setTextColor(
                 R.id.tv_widget_habit_status,
-                ContextCompat.getColor(context, R.color.color_accent_plum)
+                ContextCompat.getColor(context, R.color.sanctuary_on_surface)
             )
         }
 

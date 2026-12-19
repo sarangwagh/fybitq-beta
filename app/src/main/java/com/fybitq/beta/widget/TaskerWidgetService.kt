@@ -41,7 +41,7 @@ private class TaskerRemoteViewsFactory(
         val task = items.getOrNull(position) ?: return views
 
         views.setTextViewText(R.id.tv_widget_task_title, task.title)
-        views.setImageViewResource(R.id.iv_widget_task_checkbox, R.drawable.bg_checkbox_unchecked)
+        views.setImageViewResource(R.id.iv_widget_task_checkbox, R.drawable.ic_bento_task_circle)
 
         val fillInIntent = Intent().apply {
             putExtra(TaskerAppWidgetProvider.EXTRA_TASK_ID, task.id)

@@ -3,7 +3,9 @@ package com.fybitq.beta
 import android.app.Application
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.fybitq.beta.data.FybitQDbHelper
@@ -159,5 +161,34 @@ class WidgetRobolectricTest {
         assertEquals(1, pending.size)
         assertEquals("Pay electricity bill", pending.single().title)
         assertNull(shadowOf(app as Application).nextStartedActivity)
+    }
+
+    @Test
+    fun taskerWidgetQuickAddInputBoxAndCountBadgeAndCloseButtonWork() {
+        container.repository.addTask("Review tokens")
+
+        val appWidgetManager = AppWidgetManager.getInstance(app)
+        val shadowWidgetManager = shadowOf(appWidgetManager)
+        val widgetId = shadowWidgetManager.createWidget(TaskerAppWidgetProvider::class.java, R.layout.widget_tasks)
+
+        WidgetUpdater.updateTaskerWidgets(app, intArrayOf(widgetId))
+
+        val widgetView = shadowWidgetManager.getViewFor(widgetId)
+        assertEquals("1 left", widgetView.findViewById<TextView>(R.id.tv_widget_tasks_count).text.toString())
+
+        val inputBox = widgetView.findViewById<View>(R.id.ll_widget_quick_add_box)
+        assertNotNull(inputBox)
+        inputBox.performClick()
+
+        val launchedIntent = shadowOf(app as Application).nextStartedActivity
+        assertNotNull(launchedIntent)
+        assertEquals(QuickAddTaskActivity::class.java.name, launchedIntent.component?.className)
+
+        // Close button in QuickAddTaskActivity finishes cleanly without saving
+        val controller = Robolectric.buildActivity(QuickAddTaskActivity::class.java).setup()
+        val activity = controller.get()
+        activity.findViewById<ImageButton>(R.id.btn_quick_add_close).performClick()
+        assertTrue(activity.isFinishing)
+        assertEquals(1, container.repository.getPendingTasks().size)
     }
 }

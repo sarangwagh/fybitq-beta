@@ -3,6 +3,7 @@ package com.fybitq.beta.widget
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
+import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.fybitq.beta.FybitQApp
@@ -24,6 +25,7 @@ class QuickAddTaskActivity : AppCompatActivity() {
 
         tilTaskTitle = findViewById(R.id.til_quick_task_title)
         etTaskTitle = findViewById(R.id.et_quick_task_title)
+        val btnClose: ImageButton = findViewById(R.id.btn_quick_add_close)
         val btnCancel: MaterialButton = findViewById(R.id.btn_quick_add_cancel)
         btnSave = findViewById(R.id.btn_quick_add_save)
 
@@ -45,6 +47,10 @@ class QuickAddTaskActivity : AppCompatActivity() {
             } else {
                 false
             }
+        }
+
+        btnClose.setOnClickListener {
+            finish()
         }
 
         btnCancel.setOnClickListener {

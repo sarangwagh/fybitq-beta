@@ -75,4 +75,7 @@
     <string name="habits_empty_bento">No habits tracked yet. Tap Add Habit to begin.</string>
     <string name="habits_input_placeholder">e.g., Stretch for 10 minutes</string>
     <string name="habits_start_tracking">Start Tracking</string>
+    <string name="widget_add_task_hint">Add task\u2026</string>
+    <string name="widget_habits_heading">Daily Habits</string>
+    <string name="widget_tasks_heading">Quick Tasks</string>
 </resources>
